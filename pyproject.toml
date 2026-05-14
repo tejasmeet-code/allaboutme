@@ -1,0 +1,12 @@
+[project]
+name = "allaboutme"
+version = "0.1.0"
+description = "A small utility to print safe local system details."
+authors = [
+  { name = "sumeetkaur" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+allaboutme = "extra:allaboutme"
