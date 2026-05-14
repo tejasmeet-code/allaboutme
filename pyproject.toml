@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "allaboutme"
 version = "0.1.0"
@@ -7,6 +11,12 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
+urls = { "Homepage" = "https://github.com/tejasmeet-code/allaboutme" }
 
 [project.scripts]
-allaboutme = "extra:allaboutme"
+allaboutme = "allaboutme.extra:allaboutme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["allaboutme*"]

@@ -1,19 +1,34 @@
 # All About Me
 
-A small Python utility that prints safe local system and user details.
+A small Python package that prints safe local system and user details.
+
+## Install locally
+
+```bash
+python3 -m pip install --upgrade build wheel
+python3 -m build
+python3 -m pip install dist/allaboutme-0.1.0-py3-none-any.whl
+```
 
 ## Usage
 
 From the project folder:
 
 ```bash
-/usr/local/bin/python3 extra.py
+./allaboutme
 ```
 
-or:
+Or after installing:
 
 ```bash
-./allaboutme
+python3 -c "import allaboutme; allaboutme.allaboutme()"
+```
+
+## Importing
+
+```python
+import allaboutme
+allaboutme.allaboutme()
 ```
 
 ## What it prints
@@ -27,12 +42,17 @@ or:
 - environment summary
 - a friendly ASCII art banner at the end
 
-## Publish online
+## Publishing
 
-To make this library available online:
+After building with `python3 -m build`, upload to PyPI with:
 
-1. Put the code in a GitHub repo.
-2. Add a `pyproject.toml` or `setup.py`.
-3. Tag a release and publish to PyPI.
+```bash
+python3 -m pip install --upgrade twine
+python3 -m twine upload dist/*
+```
 
-A minimal `pyproject.toml` is included for packaging.
+If you want to test first:
+
+```bash
+python3 -m twine upload --repository testpypi dist/*
+```
